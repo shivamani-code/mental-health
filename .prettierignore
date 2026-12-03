@@ -1,0 +1,11 @@
+node_modules
+dist
+.task-runtime
+.tanstack
+playwright-report
+test-results
+visual-evidence
+src/routeTree.gen.ts
+package-lock.json
+sbom.cdx.json
+dist-test

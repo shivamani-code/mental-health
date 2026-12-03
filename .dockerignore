@@ -1,0 +1,9 @@
+**/.env*
+node_modules
+dist*
+.task-runtime
+config
+visual-evidence
+test-results
+.git
+*.zip

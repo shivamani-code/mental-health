@@ -1,0 +1,9 @@
+# Privacy and AI safety
+
+AI processing and account storage for check-ins have separate choices. Conversation history defaults off. The current history setting and the AI consent version are enforced by database policies, with a distinct public account control to withdraw consent. Check-in notes are never passed to Aura. Browser dictation may use an external speech service according to the browser. The Node server does not log request bodies, names, notes, chat messages or completion output.
+
+An immediate safety rule catches some clear disclosures. Other turns are triaged by a configured model before generation, with bounded input and fail-closed handling for missing or invalid classifications. The provider receives recent conversation context when consent is active. This system does not provide clinical assessment. Human clinical safety testing, multilingual evaluation, and a provider-specific safety plan remain public release requirements.
+
+India’s [DPDP rules and official enforcement material](https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa?pageTitle=Digital-Personal-Data-Protection-Rules-2025) require review of applicable obligations and staged commencement by counsel. Review the legal basis, purpose limitation, notices and consent, data subject procedures, age eligibility, breach handling, and transfers for the deployment. If serving users in other markets, have qualified counsel determine jurisdiction and sector-specific requirements before rollout.
+
+The deployed privacy notice and terms must disclose the actual operator, contact channels, processor identities, geographic transfer arrangements and retention periods. This repository cannot verify or claim compliance without those details and operational evidence.
