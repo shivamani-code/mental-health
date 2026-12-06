@@ -41,3 +41,6 @@ test-results
 visual-evidence
 MindAura-AI-*.zip
 MindAura-AI-*.zip.building
+
+# Local live-test credentials
+config/live-*.json

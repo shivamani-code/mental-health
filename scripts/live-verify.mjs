@@ -160,6 +160,33 @@ try {
     Boolean(result.error),
     result.error?.code,
   );
+  result = await one.client
+    .from("preferences")
+    .update({ wellness_consent: false, save_chats: false })
+    .eq("user_id", one.id);
+  check("consent withdrawal saved", !result.error, result.error?.message);
+  result = await one.client.from("checkins").upsert({
+    user_id: one.id,
+    day: "2026-12-06",
+    mood: 5,
+    stress: 5,
+    energy: 5,
+  });
+  check(
+    "withdrawn wellness consent blocks write",
+    Boolean(result.error),
+    result.error?.code,
+  );
+  result = await one.client.from("conversations").insert({
+    user_id: one.id,
+    title: "Blocked",
+    messages: [],
+  });
+  check(
+    "withdrawn chat saving consent blocks write",
+    Boolean(result.error),
+    result.error?.code,
+  );
   const bad = await fetch("http://127.0.0.1:3000/api/chat", {
     method: "POST",
     headers: { "content-type": "application/json" },
