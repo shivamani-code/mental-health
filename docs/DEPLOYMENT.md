@@ -4,6 +4,8 @@
 
 Node.js 24 on a Linux container or a conventional Node host is the supported application target. Use HTTPS on a reverse proxy, with streaming and buffering configured for the AI endpoint. Set `HOST=0.0.0.0` when a container or private proxy needs to reach the listener. The bare listener defaults to loopback.
 
+For Vercel, the build enables Nitro when Vercel sets `VERCEL=1`. It generates the Vercel Build Output API under `.vercel/output`; local builds still use `dist` and `npm start`. Set the Vercel framework preset to **Other**, the build command to `npm run build`, and leave the output-directory override empty. Use Node.js 24. Set the two `VITE_SUPABASE_*` variables for build time and the matching server variables plus Groq configuration as project environment variables. Keep the service-role and AI gateway keys server-only; never prefix them with `VITE_`. Set `SITE_URL` to the final HTTPS production origin after the domain is assigned, then add that exact origin's `/dashboard` and `/reset-password` paths in Supabase Auth redirect allowlist. Keep staging noindex until public release review.
+
 1. Run `npm ci`. Apply the SQL migrations to a fresh or reviewed authorized Supabase database. Set minimum password length, secure password change and email confirmation at the Auth provider.
 2. Set the Supabase Auth Site URL and allow the exact approved origin's `/dashboard` and `/reset-password` callbacks. Add independent SMTP delivery, avoid wildcard redirects, and test real sign-up and recovery while staging.
 3. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` at build time. Supply the matching `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` at runtime for server-side requests.
