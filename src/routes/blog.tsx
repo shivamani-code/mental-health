@@ -72,7 +72,7 @@ function Library() {
       <p className="text-sm text-muted-foreground" role="status">
         {matching.length === 0
           ? "No articles match your filters."
-          : `${matching.length} articles`}
+          : `${matching.length} ${matching.length === 1 ? "article" : "articles"}`}
       </p>
       <ul className="space-y-4">
         {matching.slice(page * 2, page * 2 + 2).map((article) => (
