@@ -59,9 +59,10 @@ export default {
       }
       if (pathname === "/robots.txt") {
         const origin = canonicalOrigin();
+        const indexingEnabled = process.env.PUBLIC_INDEXING_ENABLED === "true";
         const rules = [
           "User-agent: *",
-          ...(!origin
+          ...(!origin || !indexingEnabled
             ? ["Disallow: /"]
             : [
                 "Disallow: /api/",
@@ -75,7 +76,8 @@ export default {
       }
       if (pathname === "/sitemap.xml") {
         const origin = canonicalOrigin();
-        if (!origin) return new Response(null, { status: 404 });
+        if (!origin || process.env.PUBLIC_INDEXING_ENABLED !== "true")
+          return new Response(null, { status: 404 });
         const published = (await fetchPublished()).map(
           ({ slug }) => "/article/" + slug,
         );

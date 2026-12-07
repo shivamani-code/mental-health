@@ -12,6 +12,7 @@ const child = spawn(process.execPath, ["scripts/serve.mjs"], {
     PORT: String(port),
     MINDAURA_TEST_BUILD: "",
     SITE_URL: "https://mindaura.example.test",
+    PUBLIC_INDEXING_ENABLED: "true",
   },
   stdio: ["ignore", "pipe", "inherit"],
 });
